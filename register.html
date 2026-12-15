@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SkillSwap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Switch theme">
+        🌙
+    </button>
+
+    <div class="register-container">
+
+        <h1>Join SkillSwap</h1>
+        <p>Create your account and start exchanging skills.</p>
+
+        <div id="registerFeedback" class="api-feedback" role="alert" aria-live="polite" style="display: none;"></div>
+
+        <form id="registerForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Create password" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js?v=4"></script>
+    <script src="register.js"></script>
+
+</body>
+</html>

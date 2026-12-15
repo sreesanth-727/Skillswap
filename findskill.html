@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Skills - SkillSwap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Switch theme">
+        🌙
+    </button>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">SkillSwap</h2>
+
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="findskill.html" class="active">Find Skills</a></li>
+                <li><a href="match.html">My Matches</a></li>
+            </ul>
+
+            <a href="index.html" class="signup-btn" data-logout="true">Logout</a>
+        </nav>
+    </header>
+
+    <main class="find-container">
+
+        <h1>Discover New Skills 🚀</h1>
+        <p>Find people who can teach you something new or learn from you.</p>
+
+        <div id="discoverFeedback" class="api-feedback" role="alert" aria-live="polite" style="display: none;"></div>
+
+        <!-- Search & Filter Section -->
+        <section class="search-section discover-filters">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search name or skill (e.g. Python, Java, UI/UX)..."
+            >
+
+            <select id="categoryFilter" aria-label="Filter by skill category">
+                <option value="all">All Categories</option>
+                <option value="programming">Programming</option>
+                <option value="design">Design</option>
+                <option value="business">Business</option>
+                <option value="data">Data</option>
+                <option value="other">Other</option>
+            </select>
+
+            <select id="skillTypeFilter" aria-label="Filter by teach or learn">
+                <option value="">Teach &amp; Learn</option>
+                <option value="TEACH">Can Teach</option>
+                <option value="LEARN">Wants to Learn</option>
+            </select>
+
+            <select id="proficiencyFilter" aria-label="Filter by proficiency">
+                <option value="">All Levels</option>
+                <option value="BEGINNER">Beginner</option>
+                <option value="INTERMEDIATE">Intermediate</option>
+                <option value="ADVANCED">Advanced</option>
+            </select>
+
+            <button type="button" id="searchBtn">Search</button>
+
+        </section>
+
+        <!-- Discovered User Cards -->
+        <section class="users-container" id="usersContainer">
+            <div class="user-card">
+                <p>Loading SkillSwap community...</p>
+            </div>
+        </section>
+
+        <p id="noResults" class="no-results">
+            No matching users or skills found. Try adjusting your filters.
+        </p>
+
+        <div id="discoverPagination" class="pagination-bar" style="display: none;">
+            <button type="button" id="prevPageBtn" class="pagination-btn">← Previous</button>
+            <span id="paginationInfo" class="pagination-info">Page 1 of 1</span>
+            <button type="button" id="nextPageBtn" class="pagination-btn">Next →</button>
+        </div>
+
+        <!-- Connection Requests & Connections -->
+        <section class="connections-section" id="connectionsSection">
+            <h2>Your Connections &amp; Requests 🤝</h2>
+            <p style="color: var(--muted); margin-top: 6px;">Accept incoming requests or track outgoing invitations.</p>
+            <div class="connections-columns" id="connectionsGrid">
+                <div class="connection-panel">
+                    <p style="color: var(--muted);">Loading connections...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script src="script.js?v=4"></script>
+    <script src="findskill.js"></script>
+
+</body>
+</html>

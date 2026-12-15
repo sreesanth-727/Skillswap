@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | SkillSwap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch theme">
+        🌙
+    </button>
+
+    <!-- Navigation -->
+    <header class="dashboard-header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Skill<span>Swap.</span>
+            </a>
+
+            <ul>
+                <li>
+                    <a href="dashboard.html" class="active">Dashboard</a>
+                </li>
+                <li>
+                    <a href="profile.html">My Profile</a>
+                </li>
+                <li>
+                    <a href="findskill.html">Find Skills</a>
+                </li>
+                <li>
+                    <a href="match.html">My Matches</a>
+                </li>
+            </ul>
+
+            <a href="index.html" class="logout-btn" data-logout="true">Logout ↗</a>
+
+        </nav>
+    </header>
+
+    <main class="dashboard-shell">
+
+        <div id="dashboardFeedback" class="api-feedback" role="alert" aria-live="polite" style="display: none;"></div>
+
+        <!-- Welcome Section -->
+        <section class="welcome-banner">
+
+            <div class="welcome-text">
+                <span class="welcome-label">
+                    YOUR LEARNING SPACE
+                </span>
+
+                <h1 id="welcomeHeading">Welcome back! 👋</h1>
+
+                <p id="welcomeSubtext">
+                    Every skill you share creates a new opportunity.
+                    Keep learning, connecting and growing.
+                </p>
+
+                <a href="findskill.html" class="welcome-btn">
+                    Explore Skills →
+                </a>
+            </div>
+
+            <div class="welcome-art">
+                <div class="welcome-emoji" id="welcomeAvatar">🚀</div>
+                <span>Learn. Share. Grow.</span>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">OVERVIEW</span>
+                    <h2>Your Activity</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple-icon">💻</div>
+                    <h3 id="statTeachCount">--</h3>
+                    <p>My Skills</p>
+                    <span class="stat-note">Skills you can teach</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pink-icon">🎯</div>
+                    <h3 id="statLearnCount">--</h3>
+                    <p>Learning Goals</p>
+                    <span class="stat-note">Skills you want to learn</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue-icon">🤝</div>
+                    <h3 id="statConnectionCount">--</h3>
+                    <p>Connections</p>
+                    <span class="stat-note" id="statConnectionNote">People you've connected with</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Skills Section -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR JOURNEY</span>
+                    <h2>Manage Your Skills</h2>
+                </div>
+
+                <a href="profile.html" class="view-link">
+                    View Profile →
+                </a>
+            </div>
+
+            <div class="skills-grid">
+
+                <!-- Skills I Can Teach -->
+                <div class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div class="panel-icon">💡</div>
+                        <div>
+                            <h3>Skills I Can Teach</h3>
+                            <p>Share your knowledge with others.</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-tags" id="dashboardTeachSkills">
+                        <span>Loading skills...</span>
+                    </div>
+
+                    <a href="profile.html" class="panel-link">
+                        Manage My Skills →
+                    </a>
+
+                </div>
+
+
+                <!-- Skills I Want to Learn -->
+                <div class="dashboard-panel">
+
+                    <div class="panel-heading">
+                        <div class="panel-icon pink-panel-icon">🎯</div>
+                        <div>
+                            <h3>Skills I Want to Learn</h3>
+                            <p>Discover something new.</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-tags" id="dashboardLearnSkills">
+                        <span>Loading goals...</span>
+                    </div>
+
+                    <a href="findskill.html" class="panel-link">
+                        Find Learning Partners →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">QUICK ACCESS</span>
+                    <h2>What would you like to do?</h2>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+
+                <a href="findskill.html" class="action-card">
+                    <div class="action-icon">🔍</div>
+                    <h3>Find Skills</h3>
+                    <p>Discover people who can teach you.</p>
+                    <span>Explore Now →</span>
+                </a>
+
+                <a href="profile.html" class="action-card">
+                    <div class="action-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>Update your skills and information.</p>
+                    <span>View Profile →</span>
+                </a>
+
+                <a href="match.html" class="action-card">
+                    <div class="action-icon">🤝</div>
+                    <h3>My Matches</h3>
+                    <p id="dashboardMatchSummary">Discover potential skill exchange partners.</p>
+                    <span id="dashboardMatchAction">View Matches →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Activity -->
+        <section class="dashboard-section activity-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR UPDATES</span>
+                    <h2>Recent Activity</h2>
+                </div>
+            </div>
+
+            <div class="activity-list" id="dashboardActivityList">
+
+                <div class="activity-item">
+                    <div class="activity-icon">⏳</div>
+                    <div>
+                        <h4>Loading your activity...</h4>
+                        <p>Fetching your latest updates from SkillSwap.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 SkillSwap. Learn Together. Grow Together.</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="api.js"></script>
+    <script src="script.js?v=4"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

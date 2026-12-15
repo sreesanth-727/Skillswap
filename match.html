@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Results - SkillSwap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Switch theme">
+        🌙
+    </button>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">SkillSwap</h2>
+
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="profile.html">My Profile</a></li>
+                <li><a href="findskill.html">Find Skills</a></li>
+                <li><a href="match.html" class="active">My Matches</a></li>
+            </ul>
+
+            <a href="index.html" class="signup-btn" data-logout="true">Logout</a>
+        </nav>
+    </header>
+
+    <main class="match-container">
+
+        <h1>Your Skill Matches 🎯</h1>
+        <p>AI-ranked skill exchange partners based on what you teach and want to learn.</p>
+
+        <div id="matchFeedback" class="api-feedback" role="alert" aria-live="polite" style="display: none;"></div>
+
+        <section class="my-skills">
+            <h2>Your Skills</h2>
+            <p><strong>You can teach:</strong> <span id="myTeachSkillsText">Loading...</span></p>
+            <p><strong>You want to learn:</strong> <span id="myLearnSkillsText">Loading...</span></p>
+            <p style="margin-top: 12px;">
+                <a href="profile.html" style="color: var(--secondary); font-weight: 700; text-decoration: none;">Update My Skills →</a>
+            </p>
+        </section>
+
+        <!-- Match Filters & Refresh -->
+        <section class="search-section match-filters">
+            <input
+                type="text"
+                id="matchSearchInput"
+                placeholder="Filter matches by name or skill..."
+            >
+
+            <select id="matchTypeFilter" aria-label="Filter by match type">
+                <option value="">All Match Types</option>
+                <option value="TWO_WAY">Two-Way Swaps</option>
+                <option value="ONE_WAY">One-Way Matches</option>
+            </select>
+
+            <select id="matchCategoryFilter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="programming">Programming</option>
+                <option value="design">Design</option>
+                <option value="business">Business</option>
+                <option value="data">Data</option>
+                <option value="other">Other</option>
+            </select>
+
+            <select id="matchMinScoreFilter" aria-label="Minimum compatibility score">
+                <option value="0">Any Score (0%+)</option>
+                <option value="50">50%+ Match</option>
+                <option value="70">70%+ Match</option>
+                <option value="85">85%+ Match</option>
+            </select>
+
+            <button type="button" id="refreshMatchesBtn">Refresh AI Matches</button>
+        </section>
+
+        <h2 class="match-heading">Recommended Matches <span id="matchProviderTag" style="font-size: 13px; color: var(--muted); font-weight: 600;"></span></h2>
+
+        <section id="matchResults" class="match-grid">
+            <div class="match-card">
+                <p>Analyzing compatible skill partners...</p>
+            </div>
+        </section>
+
+        <p id="noMatches" class="no-matches">
+            No matching users found yet. Try adjusting filters or adding more skills to your profile.
+        </p>
+
+        <div id="matchPagination" class="pagination-bar" style="display: none;">
+            <button type="button" id="matchPrevBtn" class="pagination-btn">← Previous</button>
+            <span id="matchPageInfo" class="pagination-info">Page 1 of 1</span>
+            <button type="button" id="matchNextBtn" class="pagination-btn">Next →</button>
+        </div>
+
+        <section class="connections-section" id="connectionsSection">
+            <h2>Connection Requests &amp; Partners 🤝</h2>
+            <div class="connections-columns" id="matchConnectionsGrid">
+                <div class="connection-panel">
+                    <p style="color: var(--muted);">Loading connections...</p>
+                </div>
+            </div>
+        </section>
+
+        <a href="findskill.html" class="hero-btn">
+            Find More Skills
+        </a>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script src="script.js?v=4"></script>
+    <script src="match.js"></script>
+
+</body>
+</html>

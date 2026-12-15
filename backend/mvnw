@@ -1,0 +1,41 @@
+#!/bin/sh
+# Maven Wrapper POSIX script (only-script mode)
+set -eu
+
+WRAPPER_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+PROPS_FILE="$WRAPPER_DIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ ! -f "$PROPS_FILE" ]; then
+    echo "ERROR: Missing $PROPS_FILE" >&2
+    exit 1
+fi
+
+DIST_URL="$(awk -F= '/^distributionUrl=/{print substr($0, index($0, "=")+1)}' "$PROPS_FILE" | tr -d '\r')"
+if [ -z "$DIST_URL" ]; then
+    echo "ERROR: distributionUrl not found in $PROPS_FILE" >&2
+    exit 1
+fi
+
+DIST_ZIP="${DIST_URL##*/}"
+DIST_NAME="${DIST_ZIP%-bin.zip}"
+DIST_DIR="${HOME}/.m2/wrapper/dists/${DIST_NAME}"
+MAVEN_HOME="${DIST_DIR}/${DIST_NAME}"
+
+if [ ! -x "${MAVEN_HOME}/bin/mvn" ]; then
+    echo "Downloading Maven from ${DIST_URL} ..."
+    mkdir -p "${DIST_DIR}"
+    TMP_ZIP="$(mktemp "${TMPDIR:-/tmp}/mvnw.XXXXXX.zip")"
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$DIST_URL" -o "$TMP_ZIP"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -qO "$TMP_ZIP" "$DIST_URL"
+    else
+        echo "ERROR: curl or wget is required to download Maven." >&2
+        rm -f "$TMP_ZIP"
+        exit 1
+    fi
+    unzip -q -o "$TMP_ZIP" -d "$DIST_DIR"
+    rm -f "$TMP_ZIP"
+fi
+
+exec "${MAVEN_HOME}/bin/mvn" "$@"

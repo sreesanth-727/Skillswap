@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | SkillSwap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="profile-page">
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch theme">
+        🌙
+    </button>
+
+    <!-- Navigation -->
+    <header class="profile-site-header">
+
+        <nav class="navbar profile-navbar">
+
+            <a href="index.html" class="profile-brand">
+                Skill<span>Swap.</span>
+            </a>
+
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="profile.html" class="active">My Profile</a></li>
+                <li><a href="findskill.html">Find Skills</a></li>
+                <li><a href="match.html">My Matches</a></li>
+            </ul>
+
+            <a href="index.html" class="profile-logout" data-logout="true">
+                Logout ↗
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="premium-profile-container">
+
+        <div id="profileFeedback" class="api-feedback" role="alert" aria-live="polite" style="display: none;"></div>
+
+        <!-- Page Heading -->
+        <div class="profile-page-heading">
+            <div>
+                <span class="profile-eyebrow">YOUR PERSONAL SPACE</span>
+                <h1>My Profile</h1>
+                <p>Show the community what you know and what you love to learn.</p>
+            </div>
+
+            <div class="profile-form-actions">
+                <button type="button" id="toggleEditProfileBtn" class="profile-action-btn">
+                    ✏️ Edit Profile
+                </button>
+                <a href="dashboard.html" class="profile-back-btn">
+                    ← Dashboard
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Profile Hero -->
+        <section class="premium-profile-hero">
+
+            <div class="premium-avatar" id="profileAvatar">
+                👨‍💻
+            </div>
+
+            <div class="premium-profile-info">
+
+                <span class="member-badge">
+                    ✨ SKILLSWAP MEMBER
+                </span>
+
+                <h2 id="profileName">Loading...</h2>
+
+                <p id="profileEmail">Loading...</p>
+
+                <p class="profile-description" id="profileHeroBio">
+                    Loading your SkillSwap profile...
+                </p>
+
+            </div>
+
+            <div class="profile-member-status">
+                <span class="status-dot"></span>
+                Community Member
+            </div>
+
+        </section>
+
+
+        <!-- Profile Content -->
+        <section class="premium-profile-grid">
+
+
+            <!-- Left Column -->
+            <div class="profile-main-column">
+
+                <!-- About Me -->
+                <div class="premium-profile-card">
+
+                    <div class="profile-card-heading">
+                        <div class="profile-card-icon">👤</div>
+
+                        <div>
+                            <h3>About Me</h3>
+                            <p>Get to know me better.</p>
+                        </div>
+                    </div>
+
+                    <p class="profile-about-text" id="profileAboutText">
+                        Loading your bio...
+                    </p>
+
+                    <form id="editProfileForm" class="profile-inline-form" style="display: none;">
+                        <div class="profile-form-row">
+                            <div>
+                                <label for="editFullName" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Full Name</label>
+                                <input type="text" id="editFullName" minlength="2" maxlength="120" required>
+                            </div>
+                            <div>
+                                <label for="editAvatarEmoji" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Avatar</label>
+                                <select id="editAvatarEmoji">
+                                    <option value="👨‍💻">👨‍💻 Developer</option>
+                                    <option value="👩‍💻">👩‍💻 Engineer</option>
+                                    <option value="👩‍🎨">👩‍🎨 Designer</option>
+                                    <option value="👨‍🎨">👨‍🎨 Creative</option>
+                                    <option value="👩‍💼">👩‍💼 Strategist</option>
+                                    <option value="👨‍💼">👨‍💼 Mentor</option>
+                                    <option value="🚀">🚀 Builder</option>
+                                    <option value="✨">✨ Learner</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="editBio" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">About Me / Bio</label>
+                            <textarea id="editBio" maxlength="2000" placeholder="Share your background, interests, and what you love teaching or learning..."></textarea>
+                        </div>
+
+                        <div class="profile-form-actions">
+                            <button type="submit" id="saveProfileBtn" class="profile-action-btn">Save Profile</button>
+                            <button type="button" id="cancelEditProfileBtn" class="profile-secondary-btn">Cancel</button>
+                        </div>
+                    </form>
+
+                </div>
+
+
+                <!-- Teaching Skills -->
+                <div class="premium-profile-card">
+
+                    <div class="profile-card-heading">
+                        <div class="profile-card-icon">💡</div>
+
+                        <div>
+                            <h3>Skills I Can Teach</h3>
+                            <p>Knowledge I can share with others.</p>
+                        </div>
+                    </div>
+
+                    <div class="premium-skill-tags" id="teachSkillsList">
+                        <span class="empty-skills-note">Loading teaching skills...</span>
+                    </div>
+
+                    <form id="addTeachSkillForm" class="skill-add-bar">
+                        <input type="text" id="teachSkillName" list="skillCatalogOptions" placeholder="Add skill (e.g. Python)" maxlength="100" required>
+                        <select id="teachSkillCategory" aria-label="Teaching skill category">
+                            <option value="programming">Programming</option>
+                            <option value="design">Design</option>
+                            <option value="business">Business</option>
+                            <option value="data">Data</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="teachSkillProficiency" aria-label="Teaching skill proficiency">
+                            <option value="BEGINNER">Beginner</option>
+                            <option value="INTERMEDIATE" selected>Intermediate</option>
+                            <option value="ADVANCED">Advanced</option>
+                        </select>
+                        <button type="submit" class="profile-action-btn">+ Add</button>
+                    </form>
+
+                </div>
+
+
+                <!-- Learning Skills -->
+                <div class="premium-profile-card">
+
+                    <div class="profile-card-heading">
+                        <div class="profile-card-icon learning-icon">🎯</div>
+
+                        <div>
+                            <h3>Skills I Want to Learn</h3>
+                            <p>My learning goals and interests.</p>
+                        </div>
+                    </div>
+
+                    <div class="premium-skill-tags learning-tags" id="learnSkillsList">
+                        <span class="empty-skills-note">Loading learning goals...</span>
+                    </div>
+
+                    <form id="addLearnSkillForm" class="skill-add-bar">
+                        <input type="text" id="learnSkillName" list="skillCatalogOptions" placeholder="Add goal (e.g. UI/UX Design)" maxlength="100" required>
+                        <select id="learnSkillCategory" aria-label="Learning goal category">
+                            <option value="programming">Programming</option>
+                            <option value="design">Design</option>
+                            <option value="business">Business</option>
+                            <option value="data">Data</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="learnSkillProficiency" aria-label="Target proficiency level">
+                            <option value="BEGINNER" selected>Beginner</option>
+                            <option value="INTERMEDIATE">Intermediate</option>
+                            <option value="ADVANCED">Advanced</option>
+                        </select>
+                        <button type="submit" class="profile-action-btn">+ Add</button>
+                    </form>
+
+                </div>
+
+                <datalist id="skillCatalogOptions"></datalist>
+
+            </div>
+
+
+            <!-- Right Column -->
+            <aside class="profile-side-column">
+
+                <!-- Profile Statistics -->
+                <div class="premium-profile-card profile-stats-card">
+
+                    <h3>Profile Overview</h3>
+
+                    <div class="profile-stat-row">
+                        <span>💻 Teaching Skills</span>
+                        <strong id="statTeachCount">--</strong>
+                    </div>
+
+                    <div class="profile-stat-row">
+                        <span>🎯 Learning Goals</span>
+                        <strong id="statLearnCount">--</strong>
+                    </div>
+
+                    <div class="profile-stat-row">
+                        <span>🤝 Connections</span>
+                        <strong id="statConnectionCount">--</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Profile Tips -->
+                <div class="profile-tips-card">
+
+                    <div class="profile-tip-icon">🚀</div>
+
+                    <h3>Keep Growing!</h3>
+
+                    <p>
+                        Share more skills, connect with learners
+                        and discover new opportunities through
+                        SkillSwap.
+                    </p>
+
+                    <a href="findskill.html">
+                        Explore Skills →
+                    </a>
+
+                </div>
+
+
+                <!-- Dashboard Button -->
+                <a href="dashboard.html" class="profile-dashboard-btn">
+                    Go to Dashboard →
+                </a>
+
+            </aside>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="profile-footer">
+            <p>© 2026 SkillSwap. Learn Together. Grow Together.</p>
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="api.js"></script>
+    <script src="script.js?v=4"></script>
+    <script src="profile.js"></script>
+
+</body>
+</html>

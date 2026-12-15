@@ -1,0 +1,28 @@
+-- Seed initial SkillSwap skill categories and skills for MySQL 8.0
+
+INSERT IGNORE INTO skills (name, category) VALUES
+    ('Java', 'programming'),
+    ('Python', 'programming'),
+    ('HTML', 'programming'),
+    ('CSS', 'programming'),
+    ('JavaScript', 'programming'),
+    ('TypeScript', 'programming'),
+    ('React', 'programming'),
+    ('Spring Boot', 'programming'),
+    ('SQL', 'programming'),
+    ('MySQL', 'programming'),
+    ('Node.js', 'programming'),
+    ('Git', 'programming'),
+    ('UI/UX Design', 'design'),
+    ('Design', 'design'),
+    ('Figma', 'design'),
+    ('Graphic Design', 'design'),
+    ('Product Design', 'design'),
+    ('Digital Marketing', 'business'),
+    ('Marketing', 'business'),
+    ('Product Management', 'business'),
+    ('Business Strategy', 'business'),
+    ('Public Speaking', 'business'),
+    ('Machine Learning', 'data'),
+    ('Data Science', 'data'),
+    ('Data Analysis', 'data');
