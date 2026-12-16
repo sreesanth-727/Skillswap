@@ -18,7 +18,7 @@
     <description>SkillSwap Backend API with MySQL 8.0, Flyway, Spring Security, and Pluggable AI Matching</description>
 
     <properties>
-        <java.version>27</java.version>
+        <java.version>21</java.version>
         <nimbus-jose-jwt.version>10.11.1</nimbus-jose-jwt.version>
     </properties>
 
